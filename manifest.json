@@ -1,0 +1,41 @@
+{
+  "title": "Almanacco Filosofico — Edizione Locale Dinamica",
+  "pdfs": [
+    {
+      "id": "presocratici",
+      "title": "I Presocratici",
+      "subtitle": "Dalle origini ioniche all'atomismo",
+      "file": "pdf/Almanacco Filosofico - 01 - I presocratici.pdf"
+    },
+    {
+      "id": "sofisti",
+      "title": "Sofisti e Retori",
+      "subtitle": "La parola, la misura, la città",
+      "file": "pdf/Almanacco Filosofico - 02 - Sofisti e retori.pdf"
+    },
+    {
+      "id": "socratici",
+      "title": "Socrate e i Socratici",
+      "subtitle": "Il maestro e le scuole che nacquero da lui",
+      "file": "pdf/Almanacco Filosofico - 03 - Socrate e i socratici.pdf"
+    },
+    {
+      "id": "platone",
+      "title": "Platone e l'Accademia",
+      "subtitle": "Dalle idee alla prima scuola di Atene",
+      "file": "pdf/Almanacco Filosofico - 04 - Platone e l'Accademia.pdf"
+    },
+    {
+      "id": "aristotele",
+      "title": "Aristotele e il Peripato",
+      "subtitle": "Il Liceo e l'eredità di Aristotele",
+      "file": "pdf/Almanacco Filosofico - 05 - Aristotele e il Peripato.pdf"
+    },
+    {
+      "id": "ellenismo",
+      "title": "Dopo Aristotele",
+      "subtitle": "Scetticismo, epicureismo e stoicismo",
+      "file": "pdf/Almanacco Filosofico - 06 - Dopo Aristotele.pdf"
+    }
+  ]
+}

@@ -1,360 +1,488 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="parchment">
+<html lang="it">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Almanacco Filosofico — Edizione Locale Dinamica</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <!-- PDF.js di Mozilla -->
+  <title>Almanacco Filosofico — Dalla Grecia Arcaica all'Ellenismo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
-  </script>
   <style>
     :root {
       --bg: #f6f1e7;
-      --bg-card: #fffcf5;
-      --bg-sidebar: #efe8da;
-      --text: #2a241d;
-      --text-muted: #665a4b;
-      --accent: #7a2e1d;
-      --accent-soft: #f0dfd8;
-      --border: #dcd2be;
-      --shadow: 0 4px 20px rgba(42, 36, 29, 0.06);
+      --bg-elevated: #fcf9f3;
+      --bg-sidebar: #efe7d6;
+      --text: #231f1a;
+      --text-muted: #655b4d;
+      --border: #d9ccb4;
+      --accent: #7a2e22;
+      --accent-soft: rgba(122, 46, 34, 0.1);
+      --gold: #9a7428;
+      --shadow: 0 8px 30px rgba(35, 31, 26, 0.08);
     }
+
     [data-theme="dark"] {
-      --bg: #17181c;
-      --bg-card: #202228;
-      --bg-sidebar: #1b1d22;
-      --text: #ebe6dc;
-      --text-muted: #a89f91;
-      --accent: #d4896a;
-      --accent-soft: #312520;
-      --border: #32353f;
-      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      --bg: #14171d;
+      --bg-elevated: #1b2029;
+      --bg-sidebar: #101318;
+      --text: #ebe4d6;
+      --text-muted: #9aa0aa;
+      --border: #2a313e;
+      --accent: #d48b5d;
+      --accent-soft: rgba(212, 139, 93, 0.14);
+      --gold: #c9a66b;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      transition: background 0.25s ease, color 0.25s ease;
     }
+
+    /* Header */
     header {
-      background: var(--bg-card);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-elevated);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 1.75rem;
+      padding: 0.9rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      gap: 0.75rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
     }
+
     .brand {
       display: flex;
       flex-direction: column;
+      gap: 0.1rem;
     }
+
     .brand h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 1.65rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
       color: var(--accent);
       line-height: 1.1;
     }
-    .brand span {
+
+    .brand .subtitle {
       font-size: 0.78rem;
       color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
+
     .nav-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
     }
-    button, .btn {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.84rem;
+
+    button {
+      font-family: inherit;
+      font-size: 0.85rem;
       font-weight: 500;
-      padding: 0.48rem 0.9rem;
+      padding: 0.45rem 0.85rem;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
     }
-    button:hover { border-color: var(--accent); color: var(--accent); }
-    button.active, button.primary {
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.active,
+    button.primary {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
     }
-    button.primary:hover { opacity: 0.92; color: #fff; }
+
+    button.active:hover,
+    button.primary:hover {
+      opacity: 0.92;
+      color: #fff;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+    }
+
+    /* Status banner */
+    #status-bar {
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    #status-bar strong {
+      color: var(--accent);
+    }
+
+    /* Layout */
     .layout {
       display: grid;
       grid-template-columns: 310px 1fr;
-      flex: 1;
-      max-width: 1500px;
-      width: 100%;
-      margin: 0 auto;
+      min-height: calc(100vh - 110px);
     }
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-      aside { border-right: none; border-bottom: 1px solid var(--border); max-height: 320px; }
-    }
+
+    /* Sidebar */
     aside {
       background: var(--bg-sidebar);
       border-right: 1px solid var(--border);
-      padding: 1.25rem;
-      overflow-y: auto;
-      max-height: calc(100vh - 76px);
+      padding: 1rem;
       position: sticky;
-      top: 76px;
+      top: 72px;
+      height: calc(100vh - 72px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
     }
+
+    .sidebar-mobile-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-mobile-header span {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
     .search-box {
       width: 100%;
       padding: 0.55rem 0.75rem;
       border-radius: 6px;
       border: 1px solid var(--border);
-      background: var(--bg-card);
+      background: var(--bg-elevated);
       color: var(--text);
       font-size: 0.88rem;
-      margin-bottom: 0.85rem;
     }
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-bottom: 1rem;
-    }
-    .pill {
-      font-size: 0.74rem;
-      padding: 0.25rem 0.55rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-    .pill.active {
-      background: var(--accent);
-      color: #fff;
+
+    .search-box:focus {
+      outline: none;
       border-color: var(--accent);
     }
+
+    .group-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
     .group-title {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin: 1rem 0 0.4rem;
+      color: var(--gold);
+      padding: 0.35rem 0.4rem 0.15rem;
     }
+
     .philo-item {
+      width: 100%;
+      text-align: left;
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.48rem 0.65rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      margin-bottom: 0.2rem;
-      transition: background 0.12s;
+      font-size: 0.88rem;
     }
-    .philo-item:hover { background: var(--accent-soft); }
+
+    .philo-item:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
     .philo-item.active {
       background: var(--accent);
       color: #fff;
-      font-weight: 500;
     }
-    .philo-item .doc-num {
+
+    .philo-item .num {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       opacity: 0.75;
-      white-space: nowrap;
     }
+
+    /* Main content */
     main {
-      padding: 2rem 2.5rem;
-      overflow-y: auto;
+      padding: 2rem clamp(1rem, 4vw, 3.5rem);
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
     }
-    @media (max-width: 700px) {
-      main { padding: 1.25rem; }
+
+    .hidden {
+      display: none !important;
     }
-    .status-banner {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.5rem;
-      font-size: 0.9rem;
-      box-shadow: var(--shadow);
-    }
-    .status-banner.error {
-      border-left-color: #b91c1c;
-    }
+
     .article-card {
-      background: var(--bg-card);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 2.25rem 2.75rem;
+      padding: clamp(1.25rem, 3vw, 2.5rem);
       box-shadow: var(--shadow);
-      max-width: 920px;
     }
-    @media (max-width: 700px) {
-      .article-card { padding: 1.5rem; }
-    }
+
     .article-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.4rem;
-    }
-    .article-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2.4rem;
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 1.1rem;
-    }
-    .parts-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.5rem;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .article-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.9rem;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 0.75rem;
     }
+
     .article-body {
-      font-size: 0.98rem;
-      line-height: 1.75;
+      font-size: 1rem;
+      color: var(--text);
     }
+
     .article-body p {
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
       white-space: pre-wrap;
     }
+
     .article-body h3 {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 1.45rem;
       color: var(--accent);
-      margin: 1.6rem 0 0.6rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.25rem;
+      margin: 1.5rem 0 0.6rem;
     }
+
     .article-body ul {
-      margin: 0.5rem 0 1.2rem 1.4rem;
-      padding: 0;
+      margin: 0.5rem 0 1rem 1.4rem;
     }
+
     .article-body li {
-      margin-bottom: 0.45rem;
-      line-height: 1.65;
+      margin-bottom: 0.35rem;
     }
+
     .table-wrap {
+      width: 100%;
       overflow-x: auto;
-      margin: 1.25rem 0 1.5rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      -webkit-overflow-scrolling: touch;
+      margin: 1.2rem 0;
     }
-    .article-body table {
+
+    table {
       width: 100%;
       border-collapse: collapse;
+      min-width: 520px;
       font-size: 0.9rem;
     }
-    .article-body th, .article-body td {
-      padding: 0.65rem 0.9rem;
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid var(--border);
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
       text-align: left;
       vertical-align: top;
     }
-    .article-body th:last-child, .article-body td:last-child {
-      border-right: none;
-    }
-    .article-body tr:last-child td {
-      border-bottom: none;
-    }
-    .article-body thead th {
+
+    th {
       background: var(--bg-sidebar);
       color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-weight: 600;
     }
-    .article-actions {
+
+    .article-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+
+    /* Compare view */
+    .compare-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 1.25rem;
+      gap: 0.75rem;
       margin-bottom: 1.25rem;
     }
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.25rem;
-    }
-    .compare-col {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .compare-col select {
-      width: 100%;
-      padding: 0.5rem;
+
+    .compare-controls select {
+      flex: 1 1 220px;
+      padding: 0.55rem 0.75rem;
       border-radius: 6px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--bg-elevated);
       color: var(--text);
       font-size: 0.9rem;
     }
-    .compare-excerpt {
-      font-size: 0.88rem;
-      line-height: 1.6;
-      max-height: 55vh;
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .compare-col {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      max-height: 70vh;
       overflow-y: auto;
-      padding-right: 0.4rem;
-      white-space: pre-wrap;
     }
-    .hidden { display: none !important; }
-    .loader {
-      display: inline-block;
-      width: 14px;
-      height: 14px;
-      border: 2px solid var(--border);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      vertical-align: middle;
-      margin-right: 0.4rem;
+
+    .compare-col h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    footer {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      padding: 1rem;
-      border-top: 1px solid var(--border);
-      background: var(--bg-card);
+
+    /* Mobile Responsive Drawer */
+    @media (max-width: 900px) {
+      header {
+        padding: 0.75rem 1rem;
+      }
+
+      .brand h1 {
+        font-size: 1.35rem;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .nav-actions button {
+        font-size: 0.78rem;
+        padding: 0.42rem 0.65rem;
+        flex: 1 1 auto;
+        text-align: center;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        font-weight: 600;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(86vw, 330px);
+        height: 100vh;
+        height: 100dvh;
+        z-index: 60;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.28);
+        top: 0;
+      }
+
+      aside.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-mobile-header {
+        display: flex;
+      }
+
+      .sidebar-backdrop.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 50;
+      }
+
+      main {
+        padding: 1rem;
+      }
+
+      .article-title {
+        font-size: 1.85rem;
+      }
+
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -362,156 +490,131 @@
   <header>
     <div class="brand">
       <h1>Almanacco Filosofico</h1>
-      <span id="header-subtitle">Lettura dinamica dai PDF locali · Python HTTP Server</span>
+      <div class="subtitle">Dalla Grecia Arcaica all'Ellenismo</div>
     </div>
     <div class="nav-actions">
-      <button id="btn-view-cards" class="active" onclick="switchView('cards')">Esplora le Schede</button>
-      <button id="btn-view-compare" onclick="switchView('compare')">Confronto Sinottico</button>
+      <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Apri indice filosofi">☰ Filosofi</button>
+      <button id="btn-view-cards" class="active" onclick="switchView('cards')">Schede</button>
+      <button id="btn-view-compare" onclick="switchView('compare')">Confronto</button>
       <button class="primary" onclick="loadAllPdfs()">↻ Ricarica PDF</button>
-      <button onclick="toggleTheme()" id="btn-theme">Notte Ateniese</button>
+      <button onclick="toggleTheme()" id="btn-theme">Notte</button>
     </div>
   </header>
 
+  <div id="status-bar">
+    <span id="status-text">Inizializzazione dell'Almanacco...</span>
+    <span id="status-count"></span>
+  </div>
+
   <div class="layout">
-    <aside>
-      <input type="text" id="search-input" class="search-box" placeholder="Cerca filosofo o concetto..." oninput="renderSidebar()" />
-      <div id="filter-pills" class="filter-pills"></div>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+    <aside id="sidebar">
+      <div class="sidebar-mobile-header">
+        <span>Indice dei Filosofi</span>
+        <button onclick="toggleSidebar(false)" aria-label="Chiudi menu">✕</button>
+      </div>
+      <input
+        type="search"
+        id="search-input"
+        class="search-box"
+        placeholder="Cerca filosofo o nucleo..."
+        oninput="renderSidebar()"
+      />
       <div id="sidebar-list"></div>
     </aside>
 
     <main>
-      <div id="status-banner" class="status-banner">
-        <span class="loader"></span> Caricamento del catalogo <code>manifest.json</code> e dei PDF dalla cartella <code>pdf/</code>...
-      </div>
-
       <section id="view-cards">
-        <div id="article-container"></div>
+        <div id="article-container" class="article-card">
+          <div class="empty-state">Caricamento delle schede dai PDF in corso...</div>
+        </div>
       </section>
 
       <section id="view-compare" class="hidden">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem;">
-          <div>
-            <h2 style="font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--accent);">Confronto Sinottico tra Filosofi</h2>
-            <p style="font-size:0.9rem; color:var(--text-muted);">Seleziona 2 o 3 pensatori per leggere e confrontare fianco a fianco i testi estratti in tempo reale dai tuoi PDF.</p>
+        <div class="article-card">
+          <h2 class="article-title" style="font-size: 1.9rem;">Confronto Sinottico</h2>
+          <div class="compare-controls">
+            <select id="compare-left" onchange="renderCompare()"></select>
+            <select id="compare-right" onchange="renderCompare()"></select>
           </div>
-          <button onclick="addCompareColumn()" id="btn-add-col">+ Aggiungi 3ª colonna</button>
+          <div class="compare-grid">
+            <div class="compare-col" id="compare-col-left"></div>
+            <div class="compare-col" id="compare-col-right"></div>
+          </div>
         </div>
-        <div id="compare-grid" class="compare-grid"></div>
       </section>
     </main>
   </div>
 
-  <footer>
-    Almanacco Filosofico — Modalità locale dinamica. Per aggiornare una scheda, sovrascrivi il file PDF nella cartella <code>pdf/</code> e premi <strong>↻ Ricarica PDF</strong> (o F5).
-  </footer>
-
   <script>
-    let manifestData = null;
-    let philosophers = [];
-    let activeGroup = 'all';
-    let activePhiloId = null;
-    let activePartIndex = 0;
-    let compareCount = 2;
-    let compareSelections = ['', '', ''];
-
-    const EDITORIAL_CUT_PATTERNS = [
-      /\n\s*Piano dell'opera[\s\S]*$/i,
-      /\n\s*INDICE DI CONTINUITÀ[\s\S]*$/i,
-      /\n\s*Prossima tappa[\s\S]*$/i,
-      /\n\s*Prossimo appuntamento[\s\S]*$/i,
-      /\n\s*Prossimo pensatore[\s\S]*$/i,
-      /\n\s*Domani[,\s:]+(?:nell'Almanacco|Giorno|incontreremo|entreremo|proseguiremo)[\s\S]*$/i,
-      /\n\s*Nel prossimo appuntamento[\s\S]*$/i,
-      /\n\s*I cinque pensatori (?:successivi|previsti)[\s\S]*$/i,
-      /\n\s*Le cinque tappe successive[\s\S]*$/i,
-      /\n\s*Nota sulla consegna:[\s\S]*$/i,
-      /\n\s*Continuità del percorso:[\s\S]*$/i,
-      /\n\s*La puntata (?:completa )?è pubblicata integralmente qui[\s\S]*$/i,
-      /\n\s*Il testo completo (?:del Giorno \d+ )?è riportato in questa[\s\S]*$/i
-    ];
-
-    function stripEditorialFooter(text) {
-      let cleaned = text;
-      for (const regex of EDITORIAL_CUT_PATTERNS) {
-        const match = cleaned.match(regex);
-        if (match && match.index > cleaned.length * 0.45) {
-          cleaned = cleaned.slice(0, match.index);
-        }
-      }
-      return cleaned.trim();
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
+
+    let allGroups = [];
+    let allDocs = [];
+    let activeDocId = null;
 
     function toggleTheme() {
       const html = document.documentElement;
       const isDark = html.getAttribute('data-theme') === 'dark';
-      html.setAttribute('data-theme', isDark ? 'parchment' : 'dark');
-      document.getElementById('btn-theme').textContent = isDark ? 'Notte Ateniese' : 'Pergamena Antica';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('btn-theme').textContent = isDark ? 'Notte' : 'Pergamena';
+      localStorage.setItem('almanacco_theme', isDark ? 'light' : 'dark');
+    }
+
+    (function initTheme() {
+      const saved = localStorage.getItem('almanacco_theme');
+      if (saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('btn-theme').textContent = 'Pergamena';
+      }
+    })();
+
+    function toggleSidebar(forceState) {
+      const aside = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const isOpen = typeof forceState === 'boolean' ? forceState : !aside.classList.contains('open');
+      aside.classList.toggle('open', isOpen);
+      backdrop.classList.toggle('open', isOpen);
     }
 
     function switchView(view) {
-      document.getElementById('view-cards').classList.toggle('hidden', view !== 'cards');
-      document.getElementById('view-compare').classList.toggle('hidden', view !== 'compare');
-      document.getElementById('btn-view-cards').classList.toggle('active', view === 'cards');
-      document.getElementById('btn-view-compare').classList.toggle('active', view === 'compare');
-      if (view === 'compare') renderCompare();
-    }
+      const cards = document.getElementById('view-cards');
+      const compare = document.getElementById('view-compare');
+      const btnCards = document.getElementById('btn-view-cards');
+      const btnCompare = document.getElementById('btn-view-compare');
 
-    function addCompareColumn() {
-      compareCount = compareCount === 2 ? 3 : 2;
-      document.getElementById('btn-add-col').textContent = compareCount === 3 ? '− Torna a 2 colonne' : '+ Aggiungi 3ª colonna';
-      renderCompare();
-    }
-
-    async function extractPdfText(url) {
-      const loadingTask = pdfjsLib.getDocument(url + '?t=' + Date.now());
-      const pdf = await loadingTask.promise;
-      let fullText = '';
-
-      for (let i = 1; i <= pdf.numPages; i++) {
-        const page = await pdf.getPage(i);
-        const content = await page.getTextContent();
-
-        const rowsMap = new Map();
-        for (const item of content.items) {
-          const str = (item.str || '').replace(/[\uE000-\uF8FF\uFFFD\u25A0-\u25FF]/g, '•');
-          if (!str.trim()) continue;
-          const x = item.transform[4];
-          const y = Math.round(item.transform[5] / 4) * 4;
-          if (!rowsMap.has(y)) rowsMap.set(y, []);
-          rowsMap.get(y).push({ x, str, w: item.width || 0 });
-        }
-
-        const sortedYs = Array.from(rowsMap.keys()).sort((a, b) => b - a);
-        for (const y of sortedYs) {
-          const items = rowsMap.get(y).sort((a, b) => a.x - b.x);
-          let line = '';
-          let prevEnd = null;
-          let wideGaps = 0;
-
-          for (const it of items) {
-            if (prevEnd !== null) {
-              const gap = it.x - prevEnd;
-              if (gap > 22) {
-                line += ' | ';
-                wideGaps++;
-              } else if (gap > 3) {
-                line += ' ';
-              }
-            }
-            line += it.str.trim();
-            prevEnd = it.x + it.w;
-          }
-
-          line = line.replace(/^[\u00B7\u2022\u2023\u25E6\u2043\u2219\u25CF\u25AA\u26AB\uF0B7\uF0A7\uF0D8\uFFFD□■▪▫●○•\-–—]+\s*/, '• ');
-          if (wideGaps >= 1 && !line.startsWith('• ')) {
-            fullText += `[[ROW]] ${line}\n`;
-          } else {
-            fullText += `${line}\n`;
-          }
-        }
-        fullText += '\n';
+      if (view === 'compare') {
+        cards.classList.add('hidden');
+        compare.classList.remove('hidden');
+        btnCards.classList.remove('active');
+        btnCompare.classList.add('active');
+        populateCompareSelects();
+        renderCompare();
+      } else {
+        compare.classList.add('hidden');
+        cards.classList.remove('hidden');
+        btnCompare.classList.remove('active');
+        btnCards.classList.add('active');
       }
-      return fullText;
+      toggleSidebar(false);
+    }
+
+    function setStatus(text, countText) {
+      document.getElementById('status-text').innerHTML = text;
+      if (typeof countText === 'string') {
+        document.getElementById('status-count').textContent = countText;
+      }
+    }
+
+    function stripEditorialFooter(text) {
+      return text
+        .replace(/Nota sulla consegna:[\s\S]*$/i, '')
+        .replace(/I prossimi cinque capitoli[\s\S]*$/i, '')
+        .replace(/Le cinque tappe successive previste:[\s\S]*$/i, '')
+        .trim();
     }
 
     function parseDocumentsFromPdf(text, groupInfo) {
@@ -550,311 +653,216 @@
       return docs;
     }
 
-    async function loadAllPdfs() {
-      const banner = document.getElementById('status-banner');
-      banner.className = 'status-banner';
-      banner.innerHTML = '<span class="loader"></span> Lettura dei file PDF locali in corso...';
-
-      if (location.protocol === 'file:') {
-        banner.className = 'status-banner error';
-        banner.innerHTML = '<strong>Attenzione:</strong> stai aprendo <code>index.html</code> direttamente come file locale. Per leggere automaticamente i PDF devi fare doppio clic su <code>avvia_sito.bat</code> (server locale Python su <code>http://localhost:8000</code>).';
-        return;
+    async function extractPdfText(url) {
+      const loadingTask = pdfjsLib.getDocument(url);
+      const pdf = await loadingTask.promise;
+      let fullText = '';
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        let lastY = null;
+        let line = '';
+        for (const item of content.items) {
+          const y = item.transform ? Math.round(item.transform[5]) : null;
+          if (lastY !== null && y !== null && Math.abs(y - lastY) > 6) {
+            fullText += line.trim() + '\n';
+            line = '';
+          }
+          line += (item.str || '') + ' ';
+          lastY = y;
+        }
+        if (line.trim()) fullText += line.trim() + '\n';
+        fullText += '\n';
       }
+      return fullText;
+    }
+
+    async function loadAllPdfs() {
+      setStatus('Caricamento di <strong>manifest.json</strong>...', '');
+      allGroups = [];
+      allDocs = [];
 
       try {
-        const res = await fetch('manifest.json?t=' + Date.now());
-        if (!res.ok) throw new Error('manifest.json non trovato');
-        manifestData = await res.json();
+        const res = await fetch('manifest.json?v=' + Date.now());
+        if (!res.ok) throw new Error('manifest.json non trovato nella cartella pdf/');
+        const manifest = await res.json();
+        const files = manifest.pdfs || []);
 
-        const philoMap = new Map();
         let loadedCount = 0;
+        for (const entry of files) {
+          const fileName = typeof entry === 'string' ? entry : entry.file;
+          const title = typeof entry === 'string'
+            ? entry.replace(/\.pdf$/i, '')
+            : (entry.title || fileName.replace(/\.pdf$/i, ''));
 
-        for (const pdfInfo of manifestData.pdfs) {
-          banner.innerHTML = `<span class="loader"></span> Estrazione da <strong>${pdfInfo.title}</strong> (${loadedCount + 1}/${manifestData.pdfs.length})...`;
+          const groupInfo = { id: fileName, title, docs: [] };
           try {
-            const text = await extractPdfText(encodeURI(pdfInfo.file));
-            const docs = parseDocumentsFromPdf(text, pdfInfo);
-            for (const doc of docs) {
-              const key = doc.name.toLowerCase();
-              if (!philoMap.has(key)) {
-                philoMap.set(key, {
-                  id: key.replace(/[^a-z0-9]+/g, '-'),
-                  name: doc.name,
-                  groupId: pdfInfo.id,
-                  groupTitle: pdfInfo.title,
-                  docs: []
-                });
-              }
-              philoMap.get(key).docs.push({
+            const text = await extractPdfText(encodeURI(fileName));
+            const parsed = parseDocumentsFromPdf(text, groupInfo);
+            parsed.forEach((doc, idx) => {
+              const id = `${fileName}::${idx}`;
+              const fullDoc = {
+                id,
+                groupTitle: title,
                 num: doc.num,
-                title: docs.filter(d => d.name.toLowerCase() === key).length > 1
-                  ? `Parte ${philoMap.get(key).docs.length + 1} (Doc. ${doc.num})`
-                  : `Scheda Integrale (Doc. ${doc.num})`,
+                name: doc.name,
                 body: doc.body
-              });
-            }
+              };
+              groupInfo.docs.push(fullDoc);
+              allDocs.push(fullDoc);
+            });
+            allGroups.push(groupInfo);
             loadedCount++;
-          } catch (pdfErr) {
-            console.warn('Errore caricamento PDF:', pdfInfo.file, pdfErr);
+          } catch (err) {
+            console.error('Errore lettura PDF:', fileName, err);
           }
         }
 
-        philosophers = Array.from(philoMap.values());
-        if (philosophers.length === 0) {
-          banner.className = 'status-banner error';
-          banner.innerHTML = 'Nessun PDF trovato nella sottocartella <code>pdf/</code>. Copia i tuoi 6 file PDF dentro la cartella <code>pdf/</code> mantenendo i nomi indicati in <code>manifest.json</code>, poi premi <strong>↻ Ricarica PDF</strong>.';
-          return;
-        }
+        setStatus(
+          `Caricati <strong>${loadedCount}/${files.length} PDF</strong>`,
+          `${allDocs.length} schede disponibili`
+        );
 
-        banner.innerHTML = `Caricati <strong>${loadedCount}/${manifestData.pdfs.length} PDF</strong> · Estratti <strong>${philosophers.length} pensatori</strong> in tempo reale dalle fonti locali. Per aggiornare i contenuti, sovrascrivi il PDF in <code>pdf/</code> e ricarica.`;
-        document.getElementById('header-subtitle').textContent = `${loadedCount} PDF locali · ${philosophers.length} pensatori estratti`;
-
-        if (!activePhiloId || !philosophers.some(p => p.id === activePhiloId)) {
-          activePhiloId = philosophers[0].id;
-        }
-        compareSelections[0] = compareSelections[0] || philosophers[0].id;
-        compareSelections[1] = compareSelections[1] || (philosophers[1] ? philosophers[1].id : philosophers[0].id);
-        compareSelections[2] = compareSelections[2] || (philosophers[2] ? philosophers[2].id : philosophers[0].id);
-
-        renderFilterPills();
         renderSidebar();
-        renderArticle();
-        if (!document.getElementById('view-compare').classList.contains('hidden')) {
-          renderCompare();
+        if (allDocs.length > 0) {
+          selectDoc(allDocs[0].id);
+        } else {
+          document.getElementById('article-container').innerHTML =
+            '<div class="empty-state">Nessuna scheda trovata. Controlla i file nella cartella <code>pdf/</code>.</div>';
         }
       } catch (err) {
-        banner.className = 'status-banner error';
-        banner.innerHTML = `Errore durante il caricamento: <code>${err.message}</code>. Assicurati di aver avviato il sito tramite <code>avvia_sito.bat</code>.`;
+        console.error(err);
+        setStatus(`Errore di caricamento: <strong>${err.message}</strong>`, '');
+        document.getElementById('article-container').innerHTML =
+          `<div class="empty-state">Impossibile leggere <code>pdf/manifest.json</code>.<br><small>${err.message}</small></div>`;
       }
     }
 
-    function renderFilterPills() {
-      const container = document.getElementById('filter-pills');
-      const pills = [{ id: 'all', label: 'Tutti' }];
-      if (manifestData && manifestData.pdfs) {
-        manifestData.pdfs.forEach(p => pills.push({ id: p.id, label: p.title }));
-      }
-      container.innerHTML = pills.map(p =>
-        `<span class="pill ${activeGroup === p.id ? 'active' : ''}" onclick="setGroup('${p.id}')">${p.label}</span>`
-      ).join('');
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
 
-    function setGroup(groupId) {
-      activeGroup = groupId;
-      renderFilterPills();
-      renderSidebar();
+    function formatBodyHtml(rawText) {
+      const blocks = rawText.split(/\n{2,}/);
+      return blocks
+        .map(b => b.trim())
+        .filter(Boolean)
+        .map(block => {
+          if (block.startsWith('[[ROW]]')) {
+            const rows = block.split('\n').map(r => r.replace(/^\[\[ROW\]\]\s*/, '').split('|').map(c => c.trim()));
+            const trs = rows.map(r => '<tr>' + r.map(c => `<td>${escapeHtml(c)}</td>`).join('') + '</tr>').join('');
+            return `<div class="table-wrap"><table>${trs}</table></div>`;
+          }
+          if (/^(\d+\.|[A-Z]\.)\s+/.test(block) && block.length < 110) {
+            return `<h3>${escapeHtml(block)}</h3>`;
+          }
+          return `<p>${escapeHtml(block)}</p>`;
+        })
+        .join('');
     }
 
     function renderSidebar() {
       const q = document.getElementById('search-input').value.trim().toLowerCase();
-      const filtered = philosophers.filter(p => {
-        const matchGroup = activeGroup === 'all' || p.groupId === activeGroup;
-        const matchQuery = !q || p.name.toLowerCase().includes(q) || p.docs.some(d => d.body.toLowerCase().includes(q));
-        return matchGroup && matchQuery;
-      });
-
-      const byGroup = new Map();
-      for (const p of filtered) {
-        if (!byGroup.has(p.groupTitle)) byGroup.set(p.groupTitle, []);
-        byGroup.get(p.groupTitle).push(p);
-      }
-
-      const list = document.getElementById('sidebar-list');
-      if (filtered.length === 0) {
-        list.innerHTML = '<p style="font-size:0.86rem; color:var(--text-muted);">Nessun risultato trovato.</p>';
-        return;
-      }
+      const container = document.getElementById('sidebar-list');
       let html = '';
-      for (const [gTitle, items] of byGroup.entries()) {
-        html += `<div class="group-title">${gTitle}</div>`;
-        for (const p of items) {
-          const docLabel = p.docs.map(d => d.num).join(', ');
-          html += `<div class="philo-item ${p.id === activePhiloId ? 'active' : ''}" onclick="selectPhilo('${p.id}')">
-            <span>${p.name}</span>
-            <span class="doc-num">#${docLabel}</span>
-          </div>`;
+
+      for (const group of allGroups) {
+        const filtered = group.docs.filter(d =>
+          !q ||
+          d.name.toLowerCase().includes(q) ||
+          group.title.toLowerCase().includes(q)
+        );
+        if (filtered.length === 0) continue;
+
+        html += `<div class="group-block">`;
+        html += `<div class="group-title">${escapeHtml(group.title)}</div>`;
+        for (const doc of filtered) {
+          const isActive = doc.id === activeDocId ? 'active' : '';
+          html += `
+            <button class="philo-item ${isActive}" onclick="selectDoc('${doc.id.replace(/'/g, "\\'")}')">
+              <span>${escapeHtml(doc.name)}</span>
+              <span class="num">${String(doc.num).padStart(2, '0')}</span>
+            </button>`;
         }
+        html += `</div>`;
       }
-      list.innerHTML = html;
+
+      container.innerHTML = html || '<div class="empty-state" style="padding:1rem;font-size:0.85rem;">Nessun risultato</div>';
     }
 
-    function selectPhilo(id) {
-      activePhiloId = id;
-      activePartIndex = 0;
+    function selectDoc(id) {
+      activeDocId = id;
       renderSidebar();
       renderArticle();
+      toggleSidebar(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       if (document.getElementById('view-cards').classList.contains('hidden')) {
         switchView('cards');
       }
     }
 
-    // Ricostruzione intelligente di tabelle multi-riga, elenchi puntati e titoli su più righe
-    function formatBodyHtml(text) {
-      const lines = text.split(/\n+/);
-      let html = '';
-      let inList = false;
-      let tableRows = [];
-
-      const flushList = () => {
-        if (inList) {
-          html += '</ul>';
-          inList = false;
-        }
-      };
-
-      const flushTable = () => {
-        if (tableRows.length === 0) return;
-        if (tableRows.length === 1) {
-          html += `<p>${tableRows[0].join(' — ')}</p>`;
-        } else {
-          const maxCols = Math.max(...tableRows.map(r => r.length));
-          const header = tableRows[0];
-          const body = tableRows.slice(1);
-          html += '<div class="table-wrap"><table><thead><tr>';
-          for (let c = 0; c < maxCols; c++) {
-            html += `<th>${header[c] || ''}</th>`;
-          }
-          html += '</tr></thead><tbody>';
-          for (const row of body) {
-            html += '<tr>';
-            for (let c = 0; c < maxCols; c++) {
-              html += `<td>${row[c] || ''}</td>`;
-            }
-            html += '</tr>';
-          }
-          html += '</tbody></table></div>';
-        }
-        tableRows = [];
-      };
-
-      for (let i = 0; i < lines.length; i++) {
-        const raw = lines[i];
-        const t = raw.trim();
-        if (!t) continue;
-
-        if (t.startsWith('[[ROW]] ')) {
-          flushList();
-          const cols = t.replace('[[ROW]] ', '').split(' | ').map(c => c.trim()).filter(Boolean);
-          if (cols.length >= 2) {
-            tableRows.push(cols);
-            continue;
-          }
-        }
-
-        if (
-          tableRows.length > 0 &&
-          !t.startsWith('• ') &&
-          !/^\d+\.\s+[A-ZÀÈÉÌÒÙ]/.test(t) &&
-          t.length < 48 &&
-          !/[.!?]$/.test(t)
-        ) {
-          const lastRow = tableRows[tableRows.length - 1];
-          lastRow[lastRow.length - 1] += ' ' + t;
-          continue;
-        }
-
-        flushTable();
-
-        if (/^•\s+/.test(t)) {
-          if (!inList) {
-            html += '<ul>';
-            inList = true;
-          }
-          html += `<li>${t.replace(/^•\s+/, '')}</li>`;
-        } else {
-          flushList();
-          if (/^\d+\.\s+[A-ZÀÈÉÌÒÙ]/.test(t) && t.length < 110) {
-            let heading = t;
-            while (i + 1 < lines.length) {
-              const next = lines[i + 1].trim();
-              if (!next) { i++; continue; }
-              const isContinuation =
-                !next.startsWith('• ') &&
-                !next.startsWith('[[ROW]] ') &&
-                !/^\d+\.\s+[A-ZÀÈÉÌÒÙ]/.test(next) &&
-                !/[.!?]$/.test(heading) &&
-                next.length < 60 &&
-                /^[a-zàèéìòù0-9(]/.test(next);
-              if (isContinuation) {
-                heading += ' ' + next;
-                i++;
-              } else {
-                break;
-              }
-            }
-            html += `<h3>${heading}</h3>`;
-          } else {
-            html += `<p>${t}</p>`;
-          }
-        }
-      }
-
-      flushList();
-      flushTable();
-      return html;
-    }
-
     function renderArticle() {
+      const idx = allDocs.findIndex(d => d.id === activeDocId);
       const container = document.getElementById('article-container');
-      const p = philosophers.find(x => x.id === activePhiloId);
-      if (!p) {
-        container.innerHTML = '';
-        return;
-      }
-      const part = p.docs[activePartIndex] || p.docs[0];
-      const tabsHtml = p.docs.length > 1
-        ? `<div class="parts-tabs">${p.docs.map((d, idx) =>
-            `<button class="${idx === activePartIndex ? 'active' : ''}" onclick="activePartIndex=${idx}; renderArticle();">${d.title}</button>`
-          ).join('')}</div>`
-        : '';
+      if (idx === -1) return;
+
+      const doc = allDocs[idx];
+      const prev = idx > 0 ? allDocs[idx - 1] : null;
+      const next = idx < allDocs.length - 1 ? allDocs[idx + 1] : null;
 
       container.innerHTML = `
-        <article class="article-card">
-          <div class="article-meta">${p.groupTitle} · Documento originale #${part.num}</div>
-          <h2 class="article-title">${p.name}</h2>
-          <div class="article-actions">
-            <button onclick="openInCompare('${p.id}')">⇄ Metti a confronto con...</button>
+        <div class="article-meta">
+          <span>${escapeHtml(doc.groupTitle)}</span>
+          <span>•</span>
+          <span>Scheda #${String(doc.num).padStart(2, '0')}</span>
+        </div>
+        <h2 class="article-title">${escapeHtml(doc.name)}</h2>
+        <div class="article-body">${formatBodyHtml(doc.body)}</div>
+        <div class="article-nav">
+          <div>
+            ${prev ? `<button onclick="selectDoc('${prev.id.replace(/'/g, "\\'")}')">← ${escapeHtml(prev.name)}</button>` : ''}
           </div>
-          ${tabsHtml}
-          <div class="article-body">${formatBodyHtml(part.body)}</div>
-        </article>
+          <div>
+            ${next ? `<button onclick="selectDoc('${next.id.replace(/'/g, "\\'")}')">${escapeHtml(next.name)} →</button>` : ''}
+          </div>
+        </div>
       `;
     }
 
-    function openInCompare(id) {
-      compareSelections[0] = id;
-      switchView('compare');
+    function populateCompareSelects() {
+      const left = document.getElementById('compare-left');
+      const right = document.getElementById('compare-right');
+      const options = allDocs
+        .map(d => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.name)} (${escapeHtml(d.groupTitle)})</option>`)
+        .join('');
+      const prevL = left.value;
+      const prevR = right.value;
+      left.innerHTML = options;
+      right.innerHTML = options;
+      if (prevL) left.value = prevL;
+      else if (allDocs[0]) left.value = allDocs[0].id;
+      if (prevR) right.value = prevR;
+      else if (allDocs[1]) right.value = allDocs[1].id;
     }
 
     function renderCompare() {
-      const grid = document.getElementById('compare-grid');
-      if (philosophers.length === 0) {
-        grid.innerHTML = '<p>Carica prima i PDF per abilitare il confronto.</p>';
-        return;
-      }
-      let html = '';
-      for (let i = 0; i < compareCount; i++) {
-        const selectedId = compareSelections[i] || philosophers[0].id;
-        const p = philosophers.find(x => x.id === selectedId) || philosophers[0];
-        const options = philosophers.map(x =>
-          `<option value="${x.id}" ${x.id === p.id ? 'selected' : ''}>${x.name} (${x.groupTitle})</option>`
-        ).join('');
-        const fullText = p.docs.map(d => d.body.replace(/\[\[ROW\]\]\s*/g, '')).join('\n\n---\n\n');
-        html += `
-          <div class="compare-col">
-            <select onchange="compareSelections[${i}]=this.value; renderCompare();">${options}</select>
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--text-muted);">${p.docs.length} doc.</span>
-              <button style="font-size:0.76rem; padding:0.25rem 0.6rem;" onclick="selectPhilo('${p.id}')">Apri scheda</button>
-            </div>
-            <div class="compare-excerpt">${fullText}</div>
-          </div>
-        `;
-      }
-      grid.innerHTML = html;
+      const leftId = document.getElementById('compare-left').value;
+      const rightId = document.getElementById('compare-right').value;
+      const leftDoc = allDocs.find(d => d.id === leftId);
+      const rightDoc = allDocs.find(d => d.id === rightId);
+
+      document.getElementById('compare-col-left').innerHTML = leftDoc
+        ? `<h3>${escapeHtml(leftDoc.name)}</h3><div class="article-body">${formatBodyHtml(leftDoc.body)}</div>`
+        : '';
+      document.getElementById('compare-col-right').innerHTML = rightDoc
+        ? `<h3>${escapeHtml(rightDoc.name)}</h3><div class="article-body">${formatBodyHtml(rightDoc.body)}</div>`
+        : '';
     }
 
-    window.addEventListener('DOMContentLoaded', loadAllPdfs);
+    loadAllPdfs();
   </script>
 </body>
 </html>

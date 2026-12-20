@@ -686,7 +686,7 @@
         const res = await fetch('manifest.json?v=' + Date.now());
         if (!res.ok) throw new Error('manifest.json non trovato nella cartella pdf/');
         const manifest = await res.json();
-        const files = manifest.pdfs || []);
+        const files = manifest.pdfs || [];
 
         let loadedCount = 0;
         for (const entry of files) {
